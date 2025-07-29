@@ -4,7 +4,7 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 
-## ---- message=FALSE-----------------------------------------------------------
+## ----message=FALSE------------------------------------------------------------
 library(palaeoSig)
 library(rioja)
 library(sf)
@@ -16,16 +16,16 @@ library(purrr)
 library(ggplot2)
 theme_set(theme_bw())
 
-set.seed(42) # for reproducibility 
+set.seed(42) # for reproducibility
 
-## ---- results='hide', warning=FALSE-------------------------------------------
+## ----results='hide', warning=FALSE--------------------------------------------
 # load data
 data(Atlantic)
 meta <- c("Core", "Latitude", "Longitude", "summ50")
 
 # N Atlantic
 N_Atlantic <- Atlantic |>
-  filter(Latitude > 3) |> 
+  filter(Latitude > 3) |>
   slice_sample(n = 300) # subsample for speed
 N_Atlantic_meta <- N_Atlantic |>
   select(one_of(meta)) |>
@@ -41,7 +41,7 @@ S_Atlantic_meta <- S_Atlantic |>
 S_Atlantic <- S_Atlantic |>
   select(-one_of(meta))
 
-## convert N_Atlatic_meta to an sf object
+# convert N_Atlatic_meta to an sf object
 
 N_Atlantic_meta <- st_as_sf(
   x = N_Atlantic_meta,
@@ -73,7 +73,7 @@ res_h <- map(threshs, function(h) {
 }) |>
   list_rbind()
 
-## ---- warning = FALSE, results = 'hide'---------------------------------------
+## ----warning = FALSE, results = 'hide'----------------------------------------
 # Leave-one-out cross-validated RMSEP using MAT with k = 5
 round(res_h[1, "RMSE"], 2)
 # Predicting the South Atlantic test set
@@ -84,7 +84,7 @@ rmse_mat <- sqrt(mean((pred_SA[, 1] - S_Atlantic_meta$summ50)^2))
 # RMSEP of the SA test set using MAT with k = 5
 round(rmse_mat, 2)
 
-## ---- echo=FALSE, results = 'hide', fig.cap = "Figure 1: Root mean square error of prediction (RMSEP) as a function of removal distance h. Dashed horizontal line indicates RMSEP found on a spatially independent test set."----
+## ----echo=FALSE, results = 'hide', fig.cap = "Figure 1: Root mean square error of prediction (RMSEP) as a function of removal distance h. Dashed horizontal line indicates RMSEP found on a spatially independent test set."----
 est_h <- approx(y = res_h$h, x = res_h$RMSE, xout = rmse_mat)$y
 seg_dat <- tibble(
   x = c(-Inf, est_h),
@@ -101,7 +101,7 @@ ggplot(res_h, aes(x = h, y = RMSE)) +
   ) +
   labs(x = "h [km]", y = "RMSEP [°C]")
 
-## ---- message=FALSE, results = 'hide', fig.cap = "Figure 2: Semi-variogram fitted to detrended residuals of a weighted averaging model."----
+## ----message=FALSE, results = 'hide', fig.cap = "Figure 2: Semi-variogram fitted to detrended residuals of a weighted averaging model."----
 # WA model
 modwa <- crossval(WA(sqrt(N_Atlantic), N_Atlantic_meta$summ50, mono = TRUE))
 # residuals of the WA model
@@ -118,7 +118,7 @@ v <- variogram(detrended_resid ~ 1, data = N_Atlantic_meta)
 vm <- fit.variogram(v, vgm(psill = 2, "Sph", range = 1500, nugget = 0.5))
 plot(v, vm)
 
-## ---- fig.cap = "Figure 3: Semi-variogram model (Matérn class) fitted to the North Atlantic summer sea temperature at 50 m depth."----
+## ----fig.cap = "Figure 3: Semi-variogram model (Matérn class) fitted to the North Atlantic summer sea temperature at 50 m depth."----
 # Estimate the variogram model for the environmental variable of interest
 ve <- variogram(summ50 ~ 1, data = N_Atlantic_meta)
 vem <- fit.variogram(ve, vgm(40, "Mat", 5000, .1, kappa = 1.8))
@@ -138,7 +138,7 @@ sim <- krige(sim ~ 1,
 sim <- sim |>
   st_drop_geometry()
 
-## ---- message = FALSE, warning= FALSE,results='hide', fig.cap="Figure 4: Histogram of squared correlation coefficients between simulated variables and the environmental variable of interest."----
+## ----message = FALSE, warning= FALSE,results='hide', fig.cap="Figure 4: Histogram of squared correlation coefficients between simulated variables and the environmental variable of interest."----
 # Function for h-block cross-validating several simulations at a time
 mat_h1 <- function(y, x, noanalogues, geodist, thresh) {
   if (!inherits(y, "dist")) {
@@ -170,6 +170,7 @@ simhr <- sapply(threshs, function(h) {
 # Estimating squared correlation between environmental variable of interest and
 # simulated variables
 sim_obs_r2 <- sapply(sim, cor, N_Atlantic_meta$summ50)^2
+
 # Calculating sum of squares between the two squared correlations
 so_squares <- apply(simhr, 2, function(x) {
   sum((x - sim_obs_r2)^2)

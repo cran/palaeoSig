@@ -1,7 +1,7 @@
 Package: palaeoSig
 Type: Package
 Title: Significance Tests for Palaeoenvironmental Reconstructions
-Version: 2.1-3
+Version: 2.1-4
 Authors@R: 
     c(person(given = "Richard",
              family = "Telford",
@@ -9,7 +9,7 @@ Authors@R:
              email = "Richard.Telford@uib.no"),
       person(given = "Mathias",
             family = "Trachsel", role = c("ctb")))
-URL: https://github.com/richardjtelford/palaeoSig
+URL: https://richardjtelford.github.io/palaeoSig/
 BugReports: https://github.com/richardjtelford/palaeoSig/issues
 Depends: R (>= 4.1)
 Suggests: units, knitr, rmarkdown, gstat, sf, analogue, testthat (>=
@@ -28,15 +28,15 @@ Description: Several tests of quantitative palaeoenvironmental reconstructions
   <doi:10.1191/0959683605hl836rr> are also included.
 License: GPL-3
 LazyLoad: yes
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.2
 VignetteBuilder: knitr
 Encoding: UTF-8
 Language: en-GB
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2023-03-09 20:02:58 UTC; gbsrt
+Packaged: 2025-07-29 18:12:29 UTC; gbsrt
 Author: Richard Telford [aut, cre, cph],
   Mathias Trachsel [ctb]
 Maintainer: Richard Telford <Richard.Telford@uib.no>
 Repository: CRAN
-Date/Publication: 2023-03-10 09:30:02 UTC
+Date/Publication: 2025-07-29 18:30:02 UTC

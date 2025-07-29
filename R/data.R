@@ -7,8 +7,9 @@
 #' @format A data frame with 1093 rows and 33 variables.
 #' summ50 is 50m water temperature of the warmest season
 #' @usage data(Atlantic)
-#' @source \doi{10.1594/PANGAEA.227322}
-#' \url{https://www.nodc.noaa.gov/cgi-bin/OC5/woa13/woa13.pl?parameter=t}
+#' @source
+#' - Foraminifera data \doi{10.1594/PANGAEA.227322}
+#' - Sea surface temperature data from WOA13 \url{https://www.ncei.noaa.gov/data/oceans/woa/WOA13/DATAv2/temperature/csv/decav/1.00/} file 'woa13_decav_t13mn01v2.csv.gz'
 #' @keywords datasets
 "Atlantic"
 
@@ -34,9 +35,11 @@
 #' @source The data are unpublished and provided by H. John B. Birks
 #' <john.birks@bio.uib.no> and Sylvia M. Peglar
 #' @usage data(STOR)
-#' @references  Heegaard, E., Birks, HJB. & Telford, RJ. 2005. Relationships
+#' @references
+#' Heegaard, E., Birks, HJB. & Telford, RJ. 2005. Relationships
 #' between calibrated ages and depth in stratigraphical sequences: an estimation
-#' procedure by mixed-effect regression. The Holocene 15: 612-618 \doi{10.1191/0959683605hl836rr}
+#' procedure by mixed-effect regression. The Holocene 15: 612-618
+#' \doi{10.1191/0959683605hl836rr}
 #' @keywords datasets
 "STOR"
 

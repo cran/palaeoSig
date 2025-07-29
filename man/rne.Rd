@@ -42,11 +42,9 @@ component is calculated}
 }
 \value{
 Returns an RNE object, list with two components
-\itemize{
 \item{random }{Performance with random deletion.}
 \item{neighbour }{Performance with deletion by neighbourhood,
 or environment}
-}
 }
 \description{
 Calculates effect of deleting sites from training set at random,
@@ -75,7 +73,8 @@ require(sf)
 data(arctic.env)
 data(arctic.pollen)
 
-# using just the first 100 sites so that code runs quickly (about 15 seconds for all 828 sites)
+# using just the first 100 sites so that code runs quickly
+# (about 15 seconds for all 828 sites)
 
 # convert environmental data into an sf object
 arctic.env <- st_as_sf(
