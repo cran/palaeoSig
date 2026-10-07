@@ -1,7 +1,7 @@
 Package: palaeoSig
 Type: Package
 Title: Significance Tests for Palaeoenvironmental Reconstructions
-Version: 2.1-4
+Version: 2.1-5
 Authors@R: 
     c(person(given = "Richard",
              family = "Telford",
@@ -9,14 +9,15 @@ Authors@R:
              email = "Richard.Telford@uib.no"),
       person(given = "Mathias",
             family = "Trachsel", role = c("ctb")))
-URL: https://richardjtelford.github.io/palaeoSig/
+URL: https://richardjtelford.github.io/palaeoSig/,
+        https://github.com/richardjtelford/palaeoSig
 BugReports: https://github.com/richardjtelford/palaeoSig/issues
 Depends: R (>= 4.1)
 Suggests: units, knitr, rmarkdown, gstat, sf, analogue, testthat (>=
         3.0.0)
-Imports: TeachingDemos, rioja, mgcv, MASS, tibble, dplyr, magrittr,
-        ggplot2, forcats (>= 1.0.0), assertr, vegan, rlang, ggrepel,
-        tidyr, purrr (>= 1.0.0)
+Imports: TeachingDemos, rioja, mgcv, MASS, tibble, dplyr, ggplot2,
+        forcats (>= 1.0.0), assertr, vegan, rlang, ggrepel, tidyr,
+        purrr (>= 1.0.0)
 Description: Several tests of quantitative palaeoenvironmental reconstructions 
   from microfossil assemblages, including the null model tests of the 
   statistically significant of reconstructions developed by Telford and Birks
@@ -28,15 +29,15 @@ Description: Several tests of quantitative palaeoenvironmental reconstructions
   <doi:10.1191/0959683605hl836rr> are also included.
 License: GPL-3
 LazyLoad: yes
-RoxygenNote: 7.3.2
 VignetteBuilder: knitr
 Encoding: UTF-8
 Language: en-GB
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2025-07-29 18:12:29 UTC; gbsrt
+Packaged: 2026-10-07 22:26:11 UTC; gbsrt
 Author: Richard Telford [aut, cre, cph],
   Mathias Trachsel [ctb]
 Maintainer: Richard Telford <Richard.Telford@uib.no>
 Repository: CRAN
-Date/Publication: 2025-07-29 18:30:02 UTC
+Date/Publication: 2026-10-07 22:50:02 UTC

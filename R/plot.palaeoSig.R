@@ -45,7 +45,7 @@ plot.palaeoSig <- function(x, variable_names, top = 0.7,
 #' @param object Output from randomTF
 #' @param nbins integer giving number of bins for the histogram
 #' @importFrom   ggplot2 autoplot ggplot aes geom_col geom_linerange geom_text
-#' scale_colour_identity scale_linetype_identity labs
+#'   scale_colour_identity scale_linetype_identity labs
 #' @importFrom tibble tibble
 #' @importFrom rlang .data
 #' @importFrom stats quantile
@@ -73,7 +73,6 @@ autoplot.palaeoSig <- function(object, variable_names,
   autoplot_sig(x_fort, xlab = "Proportion variance explained", xmin = 0)
 }
 
-#' @importFrom tibble tibble lst
 #' @importFrom rlang .data
 
 fortify_palaeosig <- function(sim, variable_names, p_val, nbins,
@@ -94,10 +93,10 @@ fortify_palaeosig <- function(sim, variable_names, p_val, nbins,
     max = max(sim_bin$n) * top,
     linetype = c("dashed", "dotted", rep("solid", length(variable_names))),
     colour = c("black", "red", rep("black", length(variable_names)))
-  ) %>%
+  ) |>
     filter(!is.na(.data$value))
 
-  result <- lst(sim_bin, lines_to_add, width)
+  result <- list(sim_bin = sim_bin, lines_to_add = lines_to_add, width = width)
   result
 }
 
